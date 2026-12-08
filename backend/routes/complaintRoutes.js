@@ -1,6 +1,7 @@
 const express = require('express');
 const Complaint = require('../models/Complaint');
 const { protect, adminOnly } = require('../middleware/authMiddleware');
+const { addPriority } = require('../utils/priority');
 
 const router = express.Router();
 
@@ -38,9 +39,10 @@ router.get('/my', protect, async (req, res) => {
 });
 
 // All complaints (optional filters: status, category, hostel)
+// All complaints (filters: status, category, hostel, overdue; sort=priority)
 router.get('/', protect, async (req, res) => {
   try {
-    const { status, category, hostel } = req.query;
+    const { status, category, hostel, sort, overdue } = req.query;
     const filter = {};
     if (status) filter.status = status;
     if (category) filter.category = category;
@@ -50,7 +52,16 @@ router.get('/', protect, async (req, res) => {
       .populate('createdBy', 'name hostel')
       .sort({ createdAt: -1 });
 
-    res.json(complaints);
+    let result = complaints.map(addPriority);
+
+    if (overdue === 'true') {
+      result = result.filter((c) => c.isOverdue);
+    }
+    if (sort === 'priority') {
+      result.sort((a, b) => b.priorityScore - a.priorityScore);
+    }
+
+    res.json(result);
   } catch (err) {
     res.status(500).json({ message: 'Server error', error: err.message });
   }
