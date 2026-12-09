@@ -1,3 +1,4 @@
+import AdminDashboard from './pages/AdminDashboard'
 import Home from './pages/Home'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
@@ -27,10 +28,10 @@ export default function App() {
           path="/complaints/new"
           element={<ProtectedRoute><NewComplaint /></ProtectedRoute>}
         />
-        <Route
-          path="/admin"
-          element={<ProtectedRoute adminOnly><Placeholder title="Admin Dashboard" /></ProtectedRoute>}
-        />
+      <Route
+     path="/admin"
+     element={<ProtectedRoute adminOnly><AdminDashboard /></ProtectedRoute>}
+  />
       </Routes>
     </>
   )
