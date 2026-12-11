@@ -28,10 +28,10 @@ export default function App() {
           path="/complaints/new"
           element={<ProtectedRoute><NewComplaint /></ProtectedRoute>}
         />
-      <Route
-     path="/admin"
-     element={<ProtectedRoute adminOnly><AdminDashboard /></ProtectedRoute>}
-  />
+<Route
+  path="/admin"
+  element={<ProtectedRoute adminOnly><AdminDashboard /></ProtectedRoute>}
+/>
       </Routes>
     </>
   )
