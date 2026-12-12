@@ -42,7 +42,7 @@ router.post('/signup', async (req, res) => {
 
 router.post('/login', async (req, res) => {
   try {
-    const { email, password } = req.body;
+   const { email, password, role } = req.body;
 
     if (!email || !password) {
       return res.status(400).json({ message: 'Email and password are required' });
@@ -58,6 +58,11 @@ router.post('/login', async (req, res) => {
       return res.status(400).json({ message: 'Invalid email or password' });
     }
 
+if (role && user.role !== role) {
+  return res.status(403).json({
+    message: `This is a ${user.role} account. Please use the ${user.role} login.`,
+  });
+}
     const token = jwt.sign(
       { id: user._id, role: user.role },
       process.env.JWT_SECRET,
